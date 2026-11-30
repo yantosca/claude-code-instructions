@@ -20,6 +20,7 @@ GEOS-Chem Support Team.
 | `sphinx-docs-validation` | Audit a Sphinx/ReadTheDocs tree for build warnings and hygiene issues |
 | `docs-vs-code-validation` | Check whether docs and CHANGELOG still match what the code does |
 | `claude-md-release-audit` | Re-verify a `CLAUDE.md` against the code after a version release |
+| `fortran-module-refactor-plan` | Plan a staged, zero-diff-first refactor of a large Fortran module (`#ifdef` abstraction, clutter, performance, readability) |
 
 ## Install
 
