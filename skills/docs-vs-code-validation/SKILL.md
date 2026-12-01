@@ -42,6 +42,14 @@ changelog quotes as user-visible output matches the source
 character-for-character — the same pass found a quoted colorbar label
 with two typos relative to the real one.
 
+Also read each `Added` entry against the *previous* release's section.
+A HEMCO 3.13.1 changelog announced "Added MAPL3 support behind `MAPL3`
+switches" although 3.13.0 had already shipped those switches; the real
+change was an API port that belonged under `Changed`. The same section
+said "Fixed stale version number in `CITATION.cff`" for a file it also
+listed as `Added` in that release — churn on a file that did not exist
+in the last release is not a user-facing fix, and the entry should go.
+
 ## 2. Read the actual code for each item — don't trust the changelog prose alone
 
 A changelog summary can itself be imprecise, or describe the change at

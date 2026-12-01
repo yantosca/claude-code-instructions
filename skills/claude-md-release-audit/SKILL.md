@@ -109,6 +109,13 @@ Also check whether an option is *validated*. An unvalidated `MECH`/`MODE`-style
 string that fails later on a missing target, rather than with a clear error, is
 worth a warning line in `CLAUDE.md`.
 
+When `CLAUDE.md` *claims* an option is validated, trace the check to a branch
+that can actually fire. In one HEMCO audit `CLAUDE.md` said `RUNDIR` "must
+contain `HEMCO_sa_Spec.rc`", and the `FATAL_ERROR` existed, but it sat behind
+`elseif(NOT EXISTS RUNDIR)`: without `${}`, CMake's `EXISTS` tests the literal
+path `RUNDIR`, so the fallback branch always won and a bad directory was
+silently accepted. Read the condition, not just the error message.
+
 **"Declared nowhere" does not mean "no effect".** `-DFOO=y` creates the cache
 variable whether or not anything declares it, and every `if(FOO)` or
 `$<$<BOOL:${FOO}>:...>` in *any* subproject then sees it. So before writing
